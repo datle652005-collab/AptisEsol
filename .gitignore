@@ -1,0 +1,35 @@
+.env
+.env.local
+.env.*.local
+*.log
+target/
+node_modules/
+dist/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Build and dependencies
+node_modules/
+target/
+dist/
+build/
+
+# IDE and OS
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Temporary analysis files
+mojibake_files.txt
+tmp_mojibake_rg.txt
+tmp_practice_rg.txt
+tmp_reading_forum.json
+
+# Reports generated locally
+.DS_Store
+*.tsbuildinfo

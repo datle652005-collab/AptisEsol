@@ -1,0 +1,418 @@
+/* Mobile presentation inspired by the supplied Stitch screens. */
+.mobile-bottom-nav { display: none; }
+
+.student-page-loading {
+  padding: 3rem 1rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--night-text, #163657);
+}
+
+.student-shell :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--night-focus, #236aad);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1279px) {
+  .student-shell > header .mobile-menu-panel {
+    max-height: calc(100dvh - 76px - var(--student-nav-height, 0px) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .student-shell .mobile-menu-panel > nav {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr));
+  }
+  .student-shell .mobile-menu-panel > nav > div { grid-column: 1 / -1; }
+  .student-shell .mobile-menu-panel > nav > a {
+    min-height: 44px;
+    height: auto;
+    padding: 8px;
+    line-height: 1.3;
+    gap: 8px;
+  }
+  .student-shell .mobile-menu-panel svg { flex-shrink: 0; }
+}
+
+@media (max-width: 767px) {
+  .student-shell main :is(input:not([type=checkbox], [type=radio], [type=range]), textarea, select) {
+    font-size: 16px !important;
+    scroll-margin-block: 88px 120px;
+  }
+  .student-shell main :is(.btn-primary, .btn-secondary, .writing-bank-sidebar-toggle, .rapid-nav) {
+    min-height: 44px;
+  }
+  .student-shell :is(.writing-bank-layout, .writing-guide, .writing-guide section, .writing-guide article, .writing-bank-layout > main) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .student-shell .writing-bank-page { margin-inline: calc(-1 * var(--mobile-gutter, 24px)); }
+  .student-shell .writing-bank-layout > main { padding-inline: var(--mobile-gutter, 24px); }
+  .student-shell .writing-guide .overflow-x-auto { min-width: 0; overscroll-behavior-x: contain; }
+  .student-shell .writing-guide table { font-size: 13px; }
+  .student-shell .writing-answer-item p { overflow-wrap: anywhere; font-size: 15px; line-height: 1.6; }
+  .student-shell .settings-page .settings-email-field { min-height: 44px; }
+  .student-shell :is(.writing-bank-search, .settings-email-field) svg { flex-shrink: 0; }
+  .student-shell :is(.settings-page form, .ai-practice-page > section, .rapid-student > .card) {
+    padding: 16px;
+  }
+}
+
+html:root body .student-shell .practice-selection-hero {
+  background: linear-gradient(135deg, #10243f, #193858) !important;
+  color: #ffdda3 !important;
+}
+html:root body .student-shell .practice-selection-hero:not(.parts-design-page > *) {
+  border: 1px solid #e7ba7033;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px #10243f1a;
+}
+html:root body .student-shell .practice-selection-hero :is(h1, p, a) {
+  color: #ffdda3 !important;
+  -webkit-text-fill-color: #ffdda3 !important;
+  text-shadow: none !important;
+}
+html:root body .student-shell .practice-selection-hero > .halloween-scene,
+html:root body .student-shell .practice-selection-hero::before,
+html:root body .student-shell .practice-selection-hero::after { display: none !important; }
+
+@media (max-width: 639px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    min-height: 100%;
+    background: #F0F6FC;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .student-shell {
+    --student-nav-height: 66px;
+    --mobile-gutter: 14px;
+    --mobile-surface: #fff;
+    --mobile-background: #F0F6FC;
+    --mobile-text: #0D2A4B;
+    --mobile-muted: #5F728B;
+    --mobile-border: #D6E5EE;
+    --mobile-red: #236AAD;
+    background: var(--mobile-background);
+    color: var(--mobile-text);
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    max-width: 100vw;
+    overflow-x: hidden;
+    min-height: 100svh;
+    transform: none !important;
+    filter: none !important;
+    -webkit-font-smoothing: antialiased;
+    backface-visibility: hidden;
+  }
+
+  .student-shell::before,
+  .student-shell::after,
+  html[data-student-skin="halloween"] .student-shell::before,
+  html[data-student-skin="halloween"] .student-shell::after,
+  html:not(.dark)[data-student-skin="halloween"] .student-shell::before,
+  html:not(.dark)[data-student-skin="halloween"] .student-shell::after,
+  html.dark[data-student-skin="halloween"] .student-shell::before,
+  html.dark[data-student-skin="halloween"] .student-shell::after {
+    content: none !important;
+    display: none !important;
+    animation: none !important;
+    filter: none !important;
+  }
+
+  .student-shell *,
+  .student-shell *::before,
+  .student-shell *::after {
+    min-width: 0;
+  }
+
+  .student-shell img,
+  .student-shell video,
+  .student-shell canvas,
+  .student-shell iframe,
+  .student-shell table {
+    max-width: 100%;
+  }
+
+  .student-shell > header {
+    background: var(--mobile-background);
+    border: 0;
+    box-shadow: none;
+    transform: none !important;
+    transition: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    will-change: auto !important;
+    /* Header popovers must remain visible and tappable below the header. */
+    contain: none;
+  }
+
+  html[data-student-skin="halloween"] .student-shell > header,
+  html:not(.dark)[data-student-skin="halloween"] .student-shell > header,
+  html.dark[data-student-skin="halloween"] .student-shell > header {
+    background: var(--mobile-background) !important;
+    transform: none !important;
+    transition: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  html[data-student-skin="halloween"] .student-shell .halloween-global-decor,
+  html[data-student-skin="halloween"] .student-shell .dashboard-banner-decor,
+  html[data-student-skin="halloween"] .student-shell .dashboard-halloween-decor,
+  html[data-student-skin="halloween"] .student-shell .halloween-progress-decor,
+  html[data-student-skin="halloween"] .student-shell .student-dashboard-bg-decor,
+  html[data-student-skin="halloween"] .student-shell .dashboard-summary-decor {
+    display: none !important;
+  }
+
+  html[data-student-skin="halloween"] .student-shell *,
+  html[data-student-skin="halloween"] .student-shell *::before,
+  html[data-student-skin="halloween"] .student-shell *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .student-shell > header > div:first-child { height: 62px; padding: 0 14px; gap: 6px; }
+  .student-shell > header > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; box-sizing: border-box; }
+  .student-shell > header .header-brand { min-width: 0; max-width: 100%; overflow: hidden; }
+  .student-shell > header .header-brand .mobile-wordmark { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: clamp(16px, 5vw, 20px); }
+  .student-shell > header .header-actions { min-width: 0; gap: 4px; }
+  .student-shell > header .header-actions > button { width: 40px; height: 44px; }
+  .student-shell > header .mobile-sign-in { padding: 8px 10px; font-size: 11px; line-height: 18px; white-space: nowrap; }
+  .student-shell .mobile-wordmark { display: inline; max-width: min(38vw, 132px); font-size: 20px; color: var(--mobile-red); letter-spacing: 0; }
+  .student-shell > header > div:first-child > a > span:first-child { display: none; }
+  .student-shell > main { padding-top: 62px; padding-bottom: calc(var(--student-nav-height) + 24px + env(safe-area-inset-bottom)); }
+  .student-shell > main > div { padding: 14px var(--mobile-gutter); width: 100%; max-width: 100%; }
+  .student-shell .mobile-bottom-nav {
+    position: fixed; inset: auto 0 0; z-index: 60;
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px; padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
+    background: var(--mobile-surface); border: 1px solid var(--mobile-border);
+    border-bottom: 0; border-radius: 18px 18px 0 0;
+    box-shadow: 0 -8px 32px rgb(30 40 70 / 5%);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    contain: paint;
+  }
+  .mobile-bottom-nav a { min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 12px; color: var(--mobile-muted); font-size: 10px; font-weight: 700; line-height: 1.15; text-align: center; }
+  .mobile-bottom-nav a > span:first-child { display: grid; place-items: center; height: 22px; }
+  .mobile-bottom-nav svg { width: 19px; height: 19px; }
+  .mobile-bottom-nav a.is-active { background: #236AAD; color: #ffffff; }
+  .student-shell h1, .student-shell h2, .student-shell h3 { letter-spacing: 0; overflow-wrap: anywhere; }
+  .student-shell h1 { font-weight: 750; }
+  .student-shell h2, .student-shell h3 { font-weight: 650; }
+  .student-shell .community-widget { display: none; }
+  .student-shell .lingo-widget { right: 14px; bottom: calc(90px + env(safe-area-inset-bottom)); }
+  .student-shell .lingo-widget,
+  .student-shell .community-widget {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    contain: paint;
+  }
+  .student-shell .lingo-widget > button { width: 44px; height: 44px; }
+  .student-shell .lingo-widget { contain: none; }
+  .student-shell .lingo-widget > button > span:not(.absolute) { transform: scale(.75); }
+  .student-shell .lingo-widget > section { max-height: calc(100dvh - 190px); }
+  .student-shell .mobile-page-heading { background: transparent; color: var(--mobile-text); border: 0; border-radius: 0; padding: 8px 0 4px; box-shadow: none; }
+  .student-shell .mobile-page-heading > a, .student-shell .mobile-page-heading > p:first-of-type { display: none; }
+  .student-shell .mobile-page-heading h1 { margin-top: 0; font-size: 24px; line-height: 1.24; font-weight: 750; }
+  .student-shell .mobile-page-heading p { color: var(--mobile-muted); font-size: 14px; line-height: 1.6; }
+  .student-shell .tips-landing-hero .tips-landing-copy-black { color: #000000 !important; -webkit-text-fill-color: #000000 !important; opacity: 1 !important; text-shadow: none !important; }
+  .student-shell .mobile-page-heading .text-slate-300 { color: var(--mobile-muted); }
+  .student-shell .mobile-page-heading .grid { margin-top: 0; }
+  .student-shell .mobile-page-heading .grid > div:last-child:not(:first-child) { border: 1px solid var(--mobile-border); border-radius: 16px; background: var(--mobile-surface); color: var(--mobile-text); padding: 16px; }
+  .student-shell .btn-primary { background: var(--mobile-red); border-radius: 10px; box-shadow: none; }
+  .student-shell .btn-secondary { border-radius: 10px; border-color: #236AAD; box-shadow: none; }
+
+  /* Mock selection: readable tabs and one full-width test per row. */
+  .mobile-mock-page { background: var(--mobile-background); }
+  .mobile-mock-page .mock-selection-hero { padding: 16px 14px; background: #F0F6FC; border-color: #D6E5EE; box-shadow: none; border-radius: 14px; }
+  .mobile-mock-page .mock-selection-hero > div { gap: 18px; }
+  .mobile-mock-page .mock-selection-hero p.rounded-full { padding: 0; background: transparent; font-size: 11px; font-weight: 550; }
+  .mobile-mock-page .mock-selection-hero p.text-sm { font-size: 12px; line-height: 1.65; font-weight: 450; }
+  .mobile-mock-page .mock-selection-hero p.text-xs { font-size: 11px; line-height: 1.5; font-weight: 450; }
+  .mobile-mock-page .mock-selection-hero p.text-3xl { margin-top: 7px; font-size: 25px; }
+  .mobile-mock-page .mock-selection-hero h1 { font-size: 23px; line-height: 1.25; margin-top: 14px; }
+  .mobile-mock-page .mock-selection-hero p.text-lg { font-size: 14px; line-height: 1.6; margin-top: 10px; }
+  .mobile-mock-page .mock-selection-hero > div > div:last-child { background: var(--mobile-surface); border-color: var(--mobile-border); padding: 16px; }
+  .mobile-mock-page .mock-skill-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; gap: 8px; padding: 2px 0 4px; margin-top: 18px; scrollbar-width: none; }
+  .mock-skill-tabs::-webkit-scrollbar { display: none; }
+  .mobile-mock-page .mock-skill-tabs button { width: 100%; height: 40px; padding: 0 10px; border-radius: 20px; white-space: nowrap; font-size: 12px; box-shadow: none; }
+  .mobile-mock-page .mock-skill-tabs button[aria-pressed=true] { background: var(--mobile-red); color: white; border-color: var(--mobile-red); }
+  .mobile-mock-page .mock-selection-hero { position: relative; padding: 16px 14px; }
+  .mobile-mock-page .mock-selection-hero .mock-selection-hero-content { display: block; }
+  .mobile-mock-page .mock-selection-hero .mock-selection-hero-content > div:first-child > p:first-child { display: none; }
+  .mobile-mock-page .mock-selection-hero h1 { margin: 0; padding-right: 100px; font-size: 20px; line-height: 1.4; }
+  .mobile-mock-page .mock-selection-hero p.text-lg { margin-top: 8px; font-size: 12px; line-height: 1.6; }
+  .mobile-mock-page .mock-selection-hero p.text-sm { margin-top: 6px; font-size: 11px; }
+  .mobile-mock-page .mock-selection-hero .mock-selection-hero-content .mock-selection-summary { position: absolute; top: 0; right: 0; width: auto; padding: 0; border: 0; background: transparent; }
+  .mobile-mock-page .mock-selection-summary > p { display: none; }
+  .mobile-mock-page .mock-selection-summary > button { height: 34px; width: auto; margin: 0; padding: 0 12px; border-radius: 10px; font-size: 12px; background: var(--mobile-red); box-shadow: none; }
+  .mobile-mock-page .mock-selection-summary > button svg { width: 14px; height: 14px; }
+  .mobile-mock-page .mock-skill-tabs { margin-top: 12px; gap: 6px; }
+  .mobile-mock-page .mock-skill-tabs button { height: 34px; font-size: 11px; }
+  .mobile-mock-page .mock-selection-filters { width: 100%; margin-top: 10px; padding: 10px; gap: 7px; border: 1px solid var(--mobile-border); border-radius: 14px; }
+  .mock-selection-filters fieldset { width: 100%; }
+  .mock-selection-filters .mock-filter-row { gap: 6px; }
+  .mock-selection-filters .mock-filter-row > span { width: 54px; flex-shrink: 0; font-size: 11px; white-space: nowrap; }
+  .mock-selection-filters .mock-filter-options { gap: 3px; }
+  .mock-selection-filters .mock-filter-options label { min-height: 28px; padding: 3px 5px; font-size: 10px; line-height: 20px; white-space: nowrap; }
+  .mock-selection-filters > div { font-size: 10px; }
+  .mobile-mock-page .mock-selection-results { margin-top: 12px; gap: 12px; }
+  .mobile-mock-page .mock-selection-card { border: 1px solid var(--mobile-border); border-radius: 16px; padding: 19px; box-shadow: 0 3px 12px rgb(30 40 70 / 2%); }
+  .mock-selection-card > div:first-child > div:first-child { width: 42px; height: 42px; border-radius: 10px; }
+  .mock-selection-card h2 { margin-top: 16px; font-size: 18px; line-height: 1.35; }
+  .mock-selection-card > p { margin-top: 8px; min-height: 0; font-size: 13px; line-height: 1.7; }
+  .mock-selection-card > .grid { margin-top: 18px; }
+  .mock-selection-card > .grid > div { padding: 12px; background: #F0F6FC; border-radius: 10px; border: 1px solid #D6E5EE; }
+  .mock-selection-card > .grid > .mock-info-box { background: #fff; border-color: #d8d3cf; box-shadow: 0 2px 8px rgb(17 24 39 / 6%); }
+  .mock-selection-card .mock-info-label { color: #475569; }
+  .mock-selection-card .mock-info-value { color: #111827; }
+  .mock-selection-card > .grid p { font-size: 15px; }
+  .mock-selection-card > .grid .text-sm { font-size: 12px; }
+  .mock-selection-card > button { margin-top: 18px; background: var(--mobile-red); border-radius: 10px; }
+
+  /* Practice uses the existing skill selection and real part counts. */
+  html:root body .student-shell .practice-selection-hero { padding: 20px 18px; }
+  html:root body .student-shell .practice-selection-hero h1 { margin-top: 0; font-size: 23px; line-height: 1.3; }
+  html:root body .student-shell .practice-selection-hero p { margin-top: 8px; font-size: 13px; line-height: 1.7; }
+  .parts-skill-selector { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .parts-skill-selector > button { width: 100%; min-height: 76px; height: auto; padding: 13px; gap: 12px; border: 1px solid var(--mobile-border); background: var(--mobile-surface); color: var(--mobile-text); text-align: left; border-radius: 15px; box-shadow: 0 2px 4px rgb(25 40 70 / 4%); }
+  .parts-skill-selector > button[aria-pressed=true] { border-color: #d67c83; background: #fff8f6; color: var(--mobile-text); }
+  .parts-skill-icon { display: grid; place-items: center; width: 46px; height: 48px; flex-shrink: 0; border-radius: 12px; background: #e8eeff; color: var(--mobile-red); }
+  .parts-skill-label { flex: 1; font-size: 19px; font-weight: 650; letter-spacing: 0; }
+  .parts-skill-label small { display: block; margin-top: 5px; color: var(--mobile-muted); font-size: 13px; font-weight: 450; letter-spacing: 0; }
+  .parts-skill-chevron { flex-shrink: 0; color: var(--mobile-muted); }
+  .parts-skill-selector > button[aria-pressed=true] .parts-skill-chevron { color: var(--mobile-red); }
+  .mobile-parts-page > section.bg-white, .mobile-parts-page > section.grid > a, .mobile-parts-page > section.grid > div { padding: 18px; border-color: var(--mobile-border); border-radius: 16px; box-shadow: none; }
+
+  .student-shell .parts-skill-selector > button:not([aria-pressed=true]),
+  .student-shell .parts-skill-selector > button:not([aria-pressed=true]) .parts-skill-icon,
+  .student-shell .parts-skill-selector > button:not([aria-pressed=true]) .parts-skill-label,
+  .student-shell .parts-skill-selector > button:not([aria-pressed=true]) .parts-skill-label small,
+  .student-shell .parts-skill-selector > button:not([aria-pressed=true]) .parts-skill-chevron {
+    color: #7f1d1d !important;
+  }
+
+  .student-shell .parts-skill-selector > button[aria-pressed=true],
+  .student-shell .parts-skill-selector > button[aria-pressed=true] .parts-skill-icon,
+  .student-shell .parts-skill-selector > button[aria-pressed=true] .parts-skill-label,
+  .student-shell .parts-skill-selector > button[aria-pressed=true] .parts-skill-label small,
+  .student-shell .parts-skill-selector > button[aria-pressed=true] .parts-skill-chevron {
+    color: #193858 !important;
+  }
+  .student-shell .parts-skill-selector > button[aria-pressed=true] { background: #ffffff; border-color: #93a9be; box-shadow: 0 2px 8px #1938580a; }
+  .student-shell .parts-skill-selector > button[aria-pressed=true] .parts-skill-icon { color: #193858 !important; background: #edf3f8; }
+  html:root body .student-shell .mobile-parts-page .parts-skill-selector > button[aria-pressed=true] {
+    background: #ffffff !important;
+    border-color: #93a9be !important;
+    color: #193858 !important;
+    box-shadow: 0 2px 8px #1938580a !important;
+  }
+
+  /* Lesson/tip screens retain actual resources instead of example progress. */
+  .mobile-lessons-page > a, .mobile-tips-page > a { font-size: 12px; margin-bottom: 10px; }
+  .student-shell .mobile-tips-page { background: var(--mobile-background); }
+  .student-shell .lesson-search { border-color: #e8b9b7; border-radius: 15px; background: var(--mobile-surface); }
+  .lesson-search input { font-size: 16px; }
+  .lesson-skill-selector { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px; scrollbar-width: none; }
+  .lesson-skill-selector > button, .lesson-skill-selector > a { min-width: 104px; flex-shrink: 0; padding: 13px; border-radius: 14px; box-shadow: none; }
+  .lesson-skill-selector > button > span:first-child, .lesson-skill-selector > a > span:first-child { display: none; }
+  .lesson-skill-selector > button > span:nth-child(2), .lesson-skill-selector > a > span:nth-child(2) { display: none; }
+  .lesson-skill-selector > button > span, .lesson-skill-selector > a > span { font-size: 14px; margin-top: 0; }
+  .lesson-skill-selector > a > span:last-child { font-size: 11px; margin-top: 5px; }
+  .mobile-lessons-page > section.bg-white, .mobile-tips-page > div > section { padding: 20px; border-radius: 17px; border-color: var(--mobile-border); box-shadow: 0 5px 24px rgb(25 40 70 / 3%); }
+  .mobile-lessons-page h2, .mobile-tips-page h2 { font-size: 21px; line-height: 1.3; }
+  .mobile-lessons-page .lesson-resource-card { min-height: 112px; flex-direction: row; align-items: center; padding: 14px; gap: 14px; border-radius: 15px; border-color: var(--mobile-border); }
+  .lesson-resource-card > div:first-child { min-height: 0; flex: 0 0 54px; background: transparent; }
+  .lesson-resource-card > div:first-child > span { display: none; }
+  .lesson-resource-card > div:first-child > div { height: 54px; width: 54px; border-radius: 50%; background: #e3e8ff; color: #1358c4; box-shadow: none; }
+  .lesson-resource-card > div:first-child svg { height: 27px; width: 27px; }
+  .lesson-resource-card > div:last-child { min-width: 0; padding: 0; border: 0; text-align: left; }
+  .lesson-resource-card h3 { min-height: 0; }
+  .lesson-resource-card > div:last-child > span { margin-top: 7px; font-size: 12px; }
+  .mobile-tips-page > div > section h2 { padding-left: 13px; border-left: 5px solid #ffdf00; }
+  .mobile-tips-page > div > section:nth-child(even) h2 { border-color: var(--mobile-red); }
+  .mobile-tips-page > div > section p { font-size: 14px; line-height: 1.75; color: var(--mobile-muted); margin-top: 12px; }
+  .mobile-tips-page > div > section a { min-height: 48px; font-size: 14px; padding: 12px; }
+
+  .student-shell .dashboard-page { margin: 0 auto; background: #F0F6FC; }
+  .student-shell > main,
+  .student-shell > main > div,
+  .student-shell .dashboard-page,
+  .student-shell .dashboard-flag-zone { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; }
+  .student-shell .dashboard-stats-banner { width: 100%; max-width: 100%; padding: 28px 12px; }
+  .dashboard-stats-banner > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 8px; }
+  .dashboard-stats-banner > div > div { min-width: 0; padding: 8px 4px; }
+  .dashboard-stats-banner p:not(:last-child) { font-size: 32px; line-height: 1.2; }
+  .dashboard-stats-banner p:last-child { font-size: 10px; line-height: 1.5; letter-spacing: .1em; overflow-wrap: normal; }
+  .student-shell .dashboard-page .dashboard-feature-section h2 { max-width: 100%; font-size: 22px; line-height: 1.35; }
+  .student-shell .dashboard-hero { min-height: 0; padding: 24px 14px 30px; background: #F0F6FC; }
+  .student-shell .dashboard-hero-media { padding: 0; }
+  .student-shell .dashboard-zalo-contact { left: 14px; bottom: calc(90px + env(safe-area-inset-bottom)); }
+  .dashboard-zalo-contact > button { width: 44px; height: 44px; }
+  .dashboard-zalo-contact > button svg { width: 32px; height: 32px; }
+  .dashboard-hero-media .dashboard-hero-frame { min-height: 0; }
+  .dashboard-hero-media .dashboard-banner-slide { position: relative; }
+  .dashboard-hero-media .dashboard-banner-slide img {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    object-fit: contain;
+  }
+  .dashboard-hero-media .dashboard-banner-decor { display: none; }
+  .dashboard-hero-media .dashboard-slide-controls {
+    position: relative;
+    inset: auto;
+    transform: none;
+    justify-content: center;
+    padding: 8px;
+  }
+  .dashboard-hero > .relative.grid { min-height: 0; gap: 24px; }
+  .student-shell .dashboard-hero h1 { font-size: clamp(30px, 9vw, 36px); line-height: 1.08; max-width: 100%; letter-spacing: 0; }
+  .student-shell .dashboard-hero h1 span { color: var(--mobile-red); }
+  .student-shell .dashboard-hero p { font-size: 15px; line-height: 1.75; margin-top: 20px; }
+  .dashboard-hero .uppercase { font-size: 10px; letter-spacing: .2px; padding: 8px 11px; margin-bottom: 20px; }
+  .dashboard-hero .dashboard-trust-pills { gap: 8px; margin-top: 22px; }
+  .dashboard-hero .dashboard-trust-pills > span { border-radius: 20px; padding: 7px 10px; font-size: 10px; box-shadow: none; }
+  .student-shell .dashboard-hero .btn-primary, .student-shell .dashboard-hero .btn-secondary { height: 48px; font-size: 14px; }
+  .dashboard-hero-shape, .dashboard-hero-glow, .dashboard-annotation, .flag-fall { display: none; }
+  .student-shell .dashboard-feature-section, .student-shell .dashboard-why-section, .student-shell .dashboard-contact-section, .student-shell .dashboard-testimonials-section { padding: 34px 14px; }
+  .student-shell .dashboard-why-section, .student-shell .dashboard-testimonials-section { background: #F0F6FC; }
+  .student-shell .dashboard-page h2 { font-size: 24px; line-height: 1.25; }
+  .student-shell .dashboard-page h3 { line-height: 1.4; }
+  .student-shell .dashboard-cta-card { padding: 28px 20px; }
+}
+
+@media (max-width: 359px) {
+  .student-shell .dashboard-zalo-contact { bottom: calc(134px + env(safe-area-inset-bottom)); }
+  .student-shell .learning-support-button { bottom: calc(134px + env(safe-area-inset-bottom)); }
+  .student-shell > header > div:first-child { padding: 0 10px; }
+  .student-shell > main { padding-bottom: calc(142px + env(safe-area-inset-bottom)); }
+  .student-shell { --mobile-gutter: 10px; }
+  .student-shell .dashboard-page { margin-left: auto; margin-right: auto; }
+  .student-shell .mobile-wordmark { font-size: 18px; max-width: 34vw; }
+  .mobile-mock-page .mock-skill-tabs { gap: 6px; }
+  .mobile-mock-page .mock-skill-tabs button { padding: 0 6px; font-size: 11px; }
+  .student-shell { --student-nav-height: 106px; }
+  .student-shell .mobile-bottom-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mobile-bottom-nav a { min-height: 44px; font-size: 9px; }
+  .mobile-bottom-nav svg { width: 18px; height: 18px; }
+  .student-shell .lingo-widget { bottom: calc(134px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 639px) {
+  html.dark .student-shell { --mobile-surface: #ffffff; --mobile-background: #F0F6FC; --mobile-text: #0D2A4B; --mobile-muted: #5F728B; --mobile-border: #D6E5EE; --mobile-red: #236AAD; }
+  html.dark .student-shell .mobile-page-heading, html.dark .student-shell > header, html.dark .mobile-mock-page { background: var(--mobile-background); }
+  html.dark .student-shell .mock-selection-hero, html.dark .student-shell .parts-skill-selector > button, html.dark .student-shell .mock-selection-card > .grid > div { background: var(--mobile-surface); border-color: var(--mobile-border); }
+  html.dark .student-shell .parts-skill-selector > button[aria-pressed=true] { border-color: #93a9be; background: #ffffff; }
+  html.dark .student-shell .dashboard-hero, html.dark .student-shell .dashboard-why-section, html.dark .student-shell .dashboard-testimonials-section { background: var(--mobile-background); }
+  html.dark .student-shell .btn-primary, html.dark .mock-selection-card > button, html.dark .mobile-mock-page .mock-skill-tabs button[aria-pressed=true] { background: #236AAD; color: white; }
+}

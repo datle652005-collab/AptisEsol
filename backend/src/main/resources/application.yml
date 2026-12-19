@@ -1,0 +1,101 @@
+server:
+  address: 0.0.0.0
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  tomcat:
+    accesslog:
+      enabled: false
+
+spring:
+  application:
+    name: AptisEsol
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/aptis_esol?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=utf8}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:demo123}
+
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: ${HIBERNATE_FORMAT_SQL:false}
+        jdbc:
+          batch_size: ${HIBERNATE_JDBC_BATCH_SIZE:100}
+        order_inserts: true
+        order_updates: true
+    open-in-view: false
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:aptis-esol-local-dev-secret-change-before-deploy-2026}
+    access-token-minutes: ${JWT_ACCESS_MINUTES:720}
+    refresh-token-days: ${JWT_REFRESH_DAYS:180}
+
+  upload-dir: ${UPLOAD_DIR:uploads}
+  cors: ${APP_CORS:http://localhost:5173,https://*.trycloudflare.com}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  auth-cookie-secure: ${AUTH_COOKIE_SECURE:false}
+
+  mail:
+    enabled: ${MAIL_ENABLED:true}
+    verification-token-hours: ${MAIL_VERIFY_HOURS:24}
+    gas-url: ${GAS_MAIL_URL:}
+    gas-secret: ${GAS_MAIL_SECRET:}
+
+  subscription:
+    free-trial-days: ${FREE_TRIAL_DAYS:0}
+
+  seed:
+    admin-email: ${SEED_ADMIN_EMAIL:admin@aptis.com}
+    admin-password: ${SEED_ADMIN_PASSWORD:123456}
+    student-email: ${SEED_STUDENT_EMAIL:student@aptis.com}
+    student-password: ${SEED_STUDENT_PASSWORD:123456}
+
+  payment:
+    bank-id: ${PAYMENT_BANK_ID:}
+    account-no: ${PAYMENT_ACCOUNT_NO:}
+    account-name: ${PAYMENT_ACCOUNT_NAME:}
+    sepay-webhook-token: ${SEPAY_WEBHOOK_TOKEN:}
+
+  ai:
+    deepseek-api-key: ${DEEPSEEK_API_KEY:}
+    deepseek-model: ${DEEPSEEK_MODEL:deepseek-chat}
+    deepseek-base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+    max-concurrent-requests: ${AI_MAX_CONCURRENT_REQUESTS:2}
+    daily-scoring-limit: ${AI_DAILY_SCORING_LIMIT:30}
+    transcription-api-key: ${TRANSCRIPTION_API_KEY:}
+    transcription-base-url: ${TRANSCRIPTION_BASE_URL:https://api.groq.com/openai/v1}
+    transcription-model: ${TRANSCRIPTION_MODEL:whisper-large-v3-turbo}
+
+  speaking:
+    max-audio-bytes: ${SPEAKING_MAX_AUDIO_BYTES:15728640}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    root: INFO
+    com.example.aptis: INFO
+    com.example.aptis.service.EmailService: ERROR
+    org.springframework: WARN
+    org.springframework.boot.web.embedded.tomcat.TomcatWebServer: INFO
+    org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean: INFO
+    org.springframework.web: ERROR
+    org.springframework.security: ERROR
+    org.hibernate: ERROR
+    org.hibernate.SQL: ERROR
+    org.hibernate.orm.jdbc.bind: ERROR
+    org.hibernate.type.descriptor.sql: ERROR
+    com.zaxxer.hikari: WARN
+    com.zaxxer.hikari.HikariDataSource: INFO
